@@ -1,9 +1,10 @@
-
 # BÀI TẬP LỚN MÔN LẬP TRÌNH WEB
 
 ## 1. Thông tin đề tài
 
 **Tên đề tài:** Hệ thống quản lý khóa học và đăng ký học phần.
+
+**Môn học:** Lập trình Web.
 
 ## 2. Thành viên nhóm
 
@@ -17,43 +18,24 @@
 
 ## 3. Mục tiêu đề tài
 
-Xây dựng website hỗ trợ quản lý thông tin khóa học, quản lý học phần và đăng ký học phần cho sinh viên.
+Xây dựng website hỗ trợ quản lý khóa học, học kỳ, lớp học phần và đăng ký học phần cho sinh viên.
 
-## 4. Chức năng dự kiến
+Hệ thống phân chia quyền sử dụng theo ba vai trò: Quản trị viên, Giảng viên và Sinh viên.
 
-- Quản lý thông tin khóa học.
-- Quản lý danh sách học phần.
-- Đăng ký học phần cho sinh viên.
-- Quản lý thông tin sinh viên.
-- Tra cứu danh sách học phần đã đăng ký.
+## 4. Chức năng hệ thống
 
-## 5. Công nghệ sử dụng
+### 4.1. Quản trị viên (Admin)
 
-- HTML
-- CSS
-- PHP
-- MySQL
-- XAMPP
-- Visual Studio Code
-- Git và GitHub
+- Đăng nhập hệ thống.
+- Quản lý học kỳ: thêm, sửa, xóa và mở/đóng đăng ký.
+- Quản lý khóa học: thêm, sửa, xóa và tìm kiếm.
+- Quản lý lớp học phần: thêm, sửa, xóa và cập nhật trạng thái.
+- Phân công giảng viên cho lớp học phần.
+- Quản lý thông tin người dùng.
+- Thiết lập lịch học, tiết học và phòng học.
 
-## 6. Cấu trúc thư mục
+### 4.2. Giảng viên (Lecturer)
 
-```text
-BTL_LapTrinhWeb_Nhom/
-├── index.php
-├── about.php
-├── README.md
-├── css/
-│   └── style.css
-└── images/
-```
-
-## 7. Hướng dẫn chạy chương trình
-
-1. Cài đặt XAMPP.
-2. Sao chép thư mục dự án vào `C:\xampp\htdocs`.
-3. Mở XAMPP và khởi động Apache.
-4. Mở trình duyệt và truy cập:
-
-   http://localhost/BTL_LapTrinhWeb_Nhom/
+- Xem danh sách lớp học phần được phân công.
+- Xem thông tin lớp học phần.
+- X
