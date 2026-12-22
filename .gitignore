@@ -1,0 +1,20 @@
+
+# File cấu hình cá nhân
+.env
+.env.*
+
+# File tạm và log
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Thư mục cache
+cache/
+tmp/
+temp/
+
+# File sao lưu database
+*.sql.zip
+*.sql.gz
