@@ -218,12 +218,13 @@ $sections = $stmt->fetchAll();
 ?>
 
 
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đăng ký học phần</title>
+    <title>Lịch sử đăng ký học phần</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -231,11 +232,11 @@ $sections = $stmt->fetchAll();
 
 <div class="management-content">
 
-    <h1 class="management-title">ĐĂNG KÝ HỌC PHẦN</h1>
+    <h1 class="management-title">LỊCH SỬ ĐĂNG KÝ HỌC PHẦN</h1>
 
     <p class="management-welcome">
         Xin chào:
-        <?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?>
+        <?= htmlspecialchars($_SESSION['full_name'], ENT_QUOTES, 'UTF-8') ?>
     </p>
 
     <div class="management-nav">
@@ -246,155 +247,96 @@ $sections = $stmt->fetchAll();
         <a href="logout.php">Đăng xuất</a>
     </div>
 
-    <?php if ($success !== ''): ?>
+    <?php if ($message !== ''): ?>
         <div class="management-message">
-            <?= htmlspecialchars($success, ENT_QUOTES, 'UTF-8') ?>
-        </div>
-    <?php endif; ?>
-
-    <?php if ($error !== ''): ?>
-        <div class="management-message">
-            <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
+            <?= h($message) ?>
         </div>
     <?php endif; ?>
 
     <div class="management-card">
 
-        <h2>Tìm kiếm khóa học</h2>
+        <h2>Danh sách học phần đã đăng ký</h2>
 
-        <form method="GET">
-            <input
-                type="text"
-                name="keyword"
-                placeholder="Nhập mã khóa học, tên khóa học hoặc mã lớp..."
-                value="<?= htmlspecialchars($keyword, ENT_QUOTES, 'UTF-8') ?>"
-            >
+        <?php if (count($enrollments) > 0): ?>
 
-            <button type="submit">Tìm kiếm</button>
-        </form>
+            <div class="management-table">
 
-    </div>
-
-    <div class="management-card">
-
-        <h2>Danh sách lớp học phần</h2>
-
-        <div class="management-table">
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Mã khóa học</th>
-                        <th>Tên khóa học</th>
-                        <th>Mã lớp</th>
-                        <th>Học kỳ</th>
-                        <th>Giảng viên</th>
-                        <th>Tín chỉ</th>
-                        <th>Số chỗ</th>
-                        <th>Trạng thái</th>
-                        <th>Thao tác</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                <?php if (count($sections) > 0): ?>
-
-                    <?php foreach ($sections as $section): ?>
-
-                        <?php
-                        $remaining = $section['capacity'] - $section['enrolled_count'];
-
-                        $canRegister =
-                            $section['status'] === 'open'
-                            && $section['registration_open'] == 1
-                            && $remaining > 0;
-                        ?>
-
+                <table>
+                    <thead>
                         <tr>
-                            <td>
-                                <?= htmlspecialchars($section['course_code'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-
-                            <td>
-                                <?= htmlspecialchars($section['course_name'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-
-                            <td>
-                                <?= htmlspecialchars($section['section_code'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-
-                            <td>
-                                <?= htmlspecialchars($section['semester_name'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-
-                            <td>
-                                <?= htmlspecialchars($section['lecturer_name'] ?? 'Chưa phân công', ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-
-                            <td><?= (int)$section['credits'] ?></td>
-
-                            <td>
-                                <?= (int)$section['enrolled_count'] ?>
-                                /
-                                <?= (int)$section['capacity'] ?>
-                                <br>
-                                <span style="color:#16834b;">
-                                    Còn <?= (int)$remaining ?> chỗ
-                                </span>
-                            </td>
-
-                            <td>
-                                <?php if ($section['status'] === 'locked'): ?>
-                                    <span style="color:#c0392b;font-weight:bold;">Đã khóa lớp</span>
-                                <?php elseif ($section['registration_open'] != 1): ?>
-                                    <span style="color:#c0392b;font-weight:bold;">Chưa mở đăng ký</span>
-                                <?php else: ?>
-                                    <span style="color:#16834b;font-weight:bold;">Đang mở</span>
-                                <?php endif; ?>
-                            </td>
-
-                            <td>
-                                <?php if ($section['is_registered'] > 0): ?>
-
-                                    <span style="color:#16834b;font-weight:bold;">Đã đăng ký</span>
-
-                                <?php elseif ($canRegister): ?>
-
-                                    <form method="POST">
-                                        <input type="hidden" name="csrf_token"
-                                            value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
-
-                                        <input type="hidden" name="section_id"
-                                            value="<?= (int)$section['id'] ?>">
-
-                                        <button type="submit">Đăng ký</button>
-                                    </form>
-
-                                <?php else: ?>
-
-                                    <span style="color:#999;">Không thể đăng ký</span>
-
-                                <?php endif; ?>
-                            </td>
+                            <th>STT</th>
+                            <th>Mã học phần</th>
+                            <th>Tên học phần</th>
+                            <th>Tín chỉ</th>
+                            <th>Lớp học phần</th>
+                            <th>Học kỳ</th>
+                            <th>Ngày đăng ký</th>
+                            <th>Thao tác</th>
                         </tr>
+                    </thead>
 
-                    <?php endforeach; ?>
+                    <tbody>
+                        <?php foreach ($enrollments as $index => $item): ?>
+                            <tr>
+                                <td><?= $index + 1 ?></td>
+                                <td><?= h($item['course_code']) ?></td>
+                                <td><?= h($item['course_name']) ?></td>
+                                <td><?= h($item['credits']) ?></td>
+                                <td><?= h($item['section_code']) ?></td>
+                                <td><?= h($item['semester_name']) ?></td>
+                                <td>
+                                    <?= date(
+                                        'd/m/Y H:i',
+                                        strtotime($item['registered_at'])
+                                    ) ?>
+                                </td>
+                                <td>
+                                    <?php if ((int)$item['registration_open'] === 1): ?>
 
-                <?php else: ?>
+                                        <form method="POST"
+                                            onsubmit="return confirm('Bạn có chắc chắn muốn hủy học phần này?');">
 
-                    <tr>
-                        <td colspan="9" style="text-align:center;">
-                            Không tìm thấy lớp học phần nào.
-                        </td>
-                    </tr>
+                                            <input type="hidden"
+                                                name="csrf_token"
+                                                value="<?= h($_SESSION['csrf_token']) ?>">
 
-                <?php endif; ?>
+                                            <input type="hidden"
+                                                name="enrollment_id"
+                                                value="<?= h($item['enrollment_id']) ?>">
 
-                </tbody>
-            </table>
+                                            <button type="submit"
+                                                style="background:#dc4c4c;">
+                                                Hủy đăng ký
+                                            </button>
+                                        </form>
 
-        </div>
+                                    <?php else: ?>
+
+                                        <span style="color:#888;">
+                                            Đã hết hạn hủy
+                                        </span>
+
+                                    <?php endif; ?>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+
+            </div>
+
+        <?php else: ?>
+
+            <p>Bạn chưa đăng ký học phần nào.</p>
+
+            <p style="margin-top:15px;">
+                <a href="register.php" class="btn">
+                    Đến trang đăng ký học phần
+                </a>
+            </p>
+
+        <?php endif; ?>
+
     </div>
 
 </div>

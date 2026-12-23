@@ -365,7 +365,7 @@ if ($role === 'admin') {
 
 <div class="sidebar-title">Tài khoản</div>
 <a href="logout.php" class="logout">↪ &nbsp; Đăng xuất</a>
-
+Get-Content .\courses.php -Encoding UTF8
     </aside>
 
     <main class="main">
