@@ -83,152 +83,51 @@ $stmt->execute(['lecturer_id' => $lecturerId]);
 $sections = $stmt->fetchAll();
 ?>
 
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Danh sách sinh viên</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            margin: 0;
-            background: #f1f4f8;
-            color: #333;
-        }
-
-        .header {
-            background: #174a7e;
-            color: white;
-            padding: 22px 30px;
-        }
-
-        .header h2 {
-            margin: 0 0 7px;
-            font-size: 21px;
-        }
-
-        .header p {
-            margin: 0;
-            font-size: 13px;
-            color: #dce9f6;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-
-        .back {
-            display: inline-block;
-            color: #174a7e;
-            text-decoration: none;
-            margin-bottom: 20px;
-        }
-
-        h2, h3 {
-            color: #174a7e;
-        }
-
-        .box {
-            background: white;
-            padding: 20px;
-            border-radius: 7px;
-            margin-bottom: 20px;
-            overflow-x: auto;
-        }
-
-        select {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccd5df;
-            border-radius: 5px;
-            margin-top: 8px;
-        }
-
-        button {
-            background: #174a7e;
-            color: white;
-            border: none;
-            padding: 11px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            margin-top: 12px;
-        }
-
-        button:hover {
-            background: #10385f;
-        }
-
-        table {
-            width: 100%;
-            min-width: 650px;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            padding: 13px;
-            border-bottom: 1px solid #e5eaf0;
-            text-align: left;
-            font-size: 13px;
-        }
-
-        th {
-            background: #eaf2fa;
-            color: #174a7e;
-        }
-
-        .empty {
-            text-align: center;
-            color: #777;
-            padding: 25px;
-        }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body class="management-page">
 
-<header class="header">
-    <h2>TRƯỜNG ĐẠI HỌC THỦ ĐÔ HÀ NỘI</h2>
-    <p>HỆ THỐNG QUẢN LÝ KHÓA HỌC VÀ ĐĂNG KÝ HỌC PHẦN</p>
-</header>
+<div class="management-content">
 
-<div class="container">
+    <h1 class="management-title">Danh sách sinh viên</h1>
 
-   <div class="navigation">
-    <a href="index.php">Trang chủ</a> |
-    <a href="lecturer_sections.php">Lớp học được phân công</a> |
-    <a href="lecturer_students.php">Danh sách sinh viên</a> |
-    <a href="logout.php">Đăng xuất</a>
-</div>
+    <p class="management-welcome">
+        Xin chào giảng viên! Bạn có thể xem danh sách sinh viên đã đăng ký vào các lớp học phần được phân công.
+    </p>
 
-    <h2>DANH SÁCH SINH VIÊN ĐĂNG KÝ</h2>
+    <div class="management-nav">
+        <a href="index.php">Trang chủ</a>
+        <a href="lecturer_sections.php">Lớp học phần</a>
+        <a href="lecturer_students.php">Danh sách sinh viên</a>
+        <a href="logout.php">Đăng xuất</a>
+    </div>
 
-    <div class="box">
-        <form method="GET">
-            <label><strong>Chọn lớp học phần:</strong></label>
+    <div class="management-card">
+        <h2>Chọn lớp học phần</h2>
 
-            <select name="section_id" required>
+        <form method="GET" action="lecturer_students.php">
+            <label for="section_id">Lớp học phần:</label>
+
+            <select name="section_id" id="section_id" required>
                 <option value="">-- Chọn lớp học phần --</option>
 
                 <?php foreach ($sections as $item): ?>
-                    <option
-                        value="<?= (int)$item['id'] ?>"
-                        <?= $sectionId == $item['id'] ? 'selected' : '' ?>
-                    >
-                        <?= htmlspecialchars(
-                            $item['section_code'] . ' - ' .
-                            $item['course_name'] . ' (' .
-                            $item['semester_name'] . ')',
-                            ENT_QUOTES,
-                            'UTF-8'
-                        ) ?>
+                    <option value="<?= (int)$item['id'] ?>"
+                        <?= ($sectionId == $item['id']) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($item['section_code'], ENT_QUOTES, 'UTF-8') ?>
+                        -
+                        <?= htmlspecialchars($item['course_code'], ENT_QUOTES, 'UTF-8') ?>
+                        -
+                        <?= htmlspecialchars($item['course_name'], ENT_QUOTES, 'UTF-8') ?>
+                        (<?= htmlspecialchars($item['semester_name'], ENT_QUOTES, 'UTF-8') ?>)
                     </option>
                 <?php endforeach; ?>
             </select>
@@ -239,9 +138,8 @@ $sections = $stmt->fetchAll();
 
     <?php if ($section): ?>
 
-        <div class="box">
-
-            <h3>Thông tin lớp học phần</h3>
+        <div class="management-card">
+            <h2>Thông tin lớp học phần</h2>
 
             <p>
                 <strong>Mã lớp:</strong>
@@ -250,7 +148,9 @@ $sections = $stmt->fetchAll();
 
             <p>
                 <strong>Khóa học:</strong>
-                <?= htmlspecialchars($section['course_code'] . ' - ' . $section['course_name'], ENT_QUOTES, 'UTF-8') ?>
+                <?= htmlspecialchars($section['course_code'], ENT_QUOTES, 'UTF-8') ?>
+                -
+                <?= htmlspecialchars($section['course_name'], ENT_QUOTES, 'UTF-8') ?>
             </p>
 
             <p>
@@ -259,62 +159,58 @@ $sections = $stmt->fetchAll();
             </p>
 
             <p>
-                <strong>Số sinh viên:</strong>
-                <?= count($students) ?> / <?= (int)$section['capacity'] ?>
+                <strong>Số sinh viên tối đa:</strong>
+                <?= (int)$section['capacity'] ?>
             </p>
+        </div>
 
-            <h3>Danh sách sinh viên</h3>
+        <div class="management-card">
+            <h2>Danh sách sinh viên đã đăng ký</h2>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>STT</th>
-                        <th>Mã sinh viên</th>
-                        <th>Họ và tên</th>
-                        <th>Email</th>
-                        <th>Thời gian đăng ký</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                <?php if (count($students) > 0): ?>
-
-                    <?php foreach ($students as $index => $student): ?>
+            <div class="management-table">
+                <table>
+                    <thead>
                         <tr>
-                            <td><?= $index + 1 ?></td>
-
-                            <td>
-                                <?= htmlspecialchars($student['student_code'] ?? 'Chưa có', ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-
-                            <td>
-                                <?= htmlspecialchars($student['full_name'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-
-                            <td>
-                                <?= htmlspecialchars($student['email'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
-
-                            <td>
-                                <?= htmlspecialchars($student['registered_at'], ENT_QUOTES, 'UTF-8') ?>
-                            </td>
+                            <th>STT</th>
+                            <th>Mã sinh viên</th>
+                            <th>Họ và tên</th>
+                            <th>Email</th>
+                            <th>Thời gian đăng ký</th>
                         </tr>
-                    <?php endforeach; ?>
+                    </thead>
 
-                <?php else: ?>
+                    <tbody>
+                        <?php if (!empty($students)): ?>
+                            <?php $stt = 1; ?>
+                            <?php foreach ($students as $student): ?>
+                                <tr>
+                                    <td><?= $stt++ ?></td>
 
-                    <tr>
-                        <td colspan="5" class="empty">
-                            Chưa có sinh viên đăng ký lớp học phần này.
-                        </td>
-                    </tr>
+                                    <td>
+                                        <?= htmlspecialchars($student['student_code'], ENT_QUOTES, 'UTF-8') ?>
+                                    </td>
 
-                <?php endif; ?>
+                                    <td>
+                                        <?= htmlspecialchars($student['full_name'], ENT_QUOTES, 'UTF-8') ?>
+                                    </td>
 
-                </tbody>
-            </table>
+                                    <td>
+                                        <?= htmlspecialchars($student['email'], ENT_QUOTES, 'UTF-8') ?>
+                                    </td>
 
+                                    <td>
+                                        <?= htmlspecialchars($student['registered_at'], ENT_QUOTES, 'UTF-8') ?>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <tr>
+                                <td colspan="5">Chưa có sinh viên đăng ký lớp học phần này.</td>
+                            </tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
     <?php endif; ?>

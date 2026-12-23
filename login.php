@@ -11,6 +11,10 @@ if (isset($_SESSION['user_id'])) {
 
 $error = '';
 
+// Lấy thông báo đăng ký thành công
+$registerSuccess = $_SESSION['register_success'] ?? '';
+unset($_SESSION['register_success']);
+
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
@@ -181,7 +185,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             margin-bottom: 18px;
             text-align: center;
         }
-
+.success {
+    background: #e5f5e9;
+    color: #237a3b;
+    padding: 11px;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 18px;
+    text-align: center;
+}
         .login-note {
             text-align: center;
             color: #777;
@@ -233,11 +245,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <p>Vui lòng đăng nhập để sử dụng hệ thống</p>
             </div>
 
-            <?php if ($error !== ''): ?>
-                <div class="error">
-                    <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
-                </div>
-            <?php endif; ?>
+            <?php if ($registerSuccess !== ''): ?>
+    <div class="success">
+        <?= htmlspecialchars($registerSuccess, ENT_QUOTES, 'UTF-8') ?>
+    </div>
+<?php endif; ?>
+
+<?php if ($error !== ''): ?>
+    <div class="error">
+        <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
+    </div>
+<?php endif; ?>
 
             <form method="POST" action="login.php">
 
@@ -272,7 +290,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ĐĂNG NHẬP
                 </button>
 
-            </form>
+                        </form>
+
+            <p style="text-align:center; margin-top:20px; font-size:14px;">
+                Chưa có tài khoản?
+                <a href="account_register.php"
+                   style="color:#174a7e; font-weight:bold; text-decoration:none;">
+                    Đăng ký Sinh viên
+                </a>
+            </p>
 
             <div class="login-note">
                 Hệ thống quản lý khóa học và đăng ký học phần<br>

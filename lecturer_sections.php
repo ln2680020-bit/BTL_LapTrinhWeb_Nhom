@@ -46,15 +46,16 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute(['lecturer_id' => $lecturerId]);
 $sections = $stmt->fetchAll();
 
+// Quy đổi thứ trong tuần
 function getStudyDay($day) {
     $days = [
+        1 => 'Chủ nhật',
         2 => 'Thứ 2',
         3 => 'Thứ 3',
         4 => 'Thứ 4',
         5 => 'Thứ 5',
         6 => 'Thứ 6',
-        7 => 'Thứ 7',
-        8 => 'Chủ nhật'
+        7 => 'Thứ 7'
     ];
 
     return $days[$day] ?? 'Chưa xếp lịch';
@@ -67,189 +68,113 @@ function getStudyDay($day) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lớp học phần được phân công</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            margin: 0;
-            background: #f1f4f8;
-            color: #333;
-        }
-
-        .header {
-            background: #174a7e;
-            color: white;
-            padding: 22px 30px;
-        }
-
-        .header h2 {
-            margin: 0 0 7px;
-            font-size: 21px;
-        }
-
-        .header p {
-            margin: 0;
-            font-size: 13px;
-            color: #dce9f6;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-
-        .back {
-            display: inline-block;
-            color: #174a7e;
-            text-decoration: none;
-            margin-bottom: 20px;
-        }
-
-        h2 {
-            color: #174a7e;
-        }
-
-        .table-box {
-            background: white;
-            border-radius: 7px;
-            padding: 20px;
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            min-width: 900px;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            padding: 13px 10px;
-            border-bottom: 1px solid #e5eaf0;
-            text-align: left;
-            font-size: 13px;
-        }
-
-        th {
-            background: #eaf2fa;
-            color: #174a7e;
-        }
-
-        .status-open {
-            color: #16834b;
-            font-weight: bold;
-        }
-
-        .status-locked {
-            color: #c0392b;
-            font-weight: bold;
-        }
-
-        .empty {
-            text-align: center;
-            color: #777;
-            padding: 25px;
-        }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body class="management-page">
 
-<header class="header">
-    <h2>TRƯỜNG ĐẠI HỌC THỦ ĐÔ HÀ NỘI</h2>
-    <p>HỆ THỐNG QUẢN LÝ KHÓA HỌC VÀ ĐĂNG KÝ HỌC PHẦN</p>
-</header>
+<div class="management-content">
 
-<div class="container">
+    <h1 class="management-title">LỚP HỌC PHẦN ĐƯỢC PHÂN CÔNG</h1>
 
-<div class="navigation">
-    <a href="index.php">Trang chủ</a> |
-    <a href="lecturer_sections.php">Lớp học được phân công</a> |
-    <a href="lecturer_students.php">Danh sách sinh viên</a> |
-    <a href="logout.php">Đăng xuất</a>
-</div>
-
-    <h2>LỚP HỌC PHẦN ĐƯỢC PHÂN CÔNG</h2>
-
-    <p>Xin chào
-        <?= htmlspecialchars($_SESSION['full_name'], ENT_QUOTES, 'UTF-8') ?>.
+    <p class="management-welcome">
+        Xin chào:
+        <?= htmlspecialchars($_SESSION['full_name'], ENT_QUOTES, 'UTF-8') ?>
     </p>
 
-    <div class="table-box">
+    <div class="management-nav">
+        <a href="index.php">Trang chủ</a>
+        <a href="lecturer_sections.php">Lớp học được phân công</a>
+        <a href="lecturer_students.php">Danh sách sinh viên</a>
+        <a href="logout.php">Đăng xuất</a>
+    </div>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Mã lớp</th>
-                    <th>Mã khóa học</th>
-                    <th>Tên khóa học</th>
-                    <th>Học kỳ</th>
-                    <th>Tín chỉ</th>
-                    <th>Lịch học</th>
-                    <th>Phòng</th>
-                    <th>Sĩ số</th>
-                    <th>Trạng thái</th>
-                </tr>
-            </thead>
+    <div class="management-card">
 
-            <tbody>
-            <?php if (count($sections) > 0): ?>
+        <h2>Danh sách lớp học phần</h2>
 
-                <?php foreach ($sections as $section): ?>
+        <div class="management-table">
+            <table>
+                <thead>
                     <tr>
-                        <td><?= htmlspecialchars($section['section_code'], ENT_QUOTES, 'UTF-8') ?></td>
+                        <th>Mã lớp</th>
+                        <th>Mã khóa học</th>
+                        <th>Tên khóa học</th>
+                        <th>Học kỳ</th>
+                        <th>Tín chỉ</th>
+                        <th>Lịch học</th>
+                        <th>Phòng</th>
+                        <th>Sĩ số</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
 
-                        <td><?= htmlspecialchars($section['course_code'], ENT_QUOTES, 'UTF-8') ?></td>
+                <tbody>
+                <?php if (count($sections) > 0): ?>
 
-                        <td><?= htmlspecialchars($section['course_name'], ENT_QUOTES, 'UTF-8') ?></td>
+                    <?php foreach ($sections as $section): ?>
+                        <tr>
+                            <td>
+                                <?= htmlspecialchars($section['section_code'], ENT_QUOTES, 'UTF-8') ?>
+                            </td>
 
-                        <td><?= htmlspecialchars($section['semester_name'], ENT_QUOTES, 'UTF-8') ?></td>
+                            <td>
+                                <?= htmlspecialchars($section['course_code'], ENT_QUOTES, 'UTF-8') ?>
+                            </td>
 
-                        <td><?= (int)$section['credits'] ?></td>
+                            <td>
+                                <?= htmlspecialchars($section['course_name'], ENT_QUOTES, 'UTF-8') ?>
+                            </td>
 
-                        <td>
-                            <?= getStudyDay($section['study_day']) ?>
-                            <br>
-                            <?php if ($section['start_period'] && $section['end_period']): ?>
-                                Tiết <?= (int)$section['start_period'] ?>
-                                - <?= (int)$section['end_period'] ?>
-                            <?php else: ?>
-                                Chưa xếp tiết
-                            <?php endif; ?>
-                        </td>
+                            <td>
+                                <?= htmlspecialchars($section['semester_name'], ENT_QUOTES, 'UTF-8') ?>
+                            </td>
 
-                        <td><?= htmlspecialchars($section['room'] ?? 'Chưa xếp phòng', ENT_QUOTES, 'UTF-8') ?></td>
+                            <td><?= (int)$section['credits'] ?></td>
 
-                        <td>
-                            <?= (int)$section['enrolled_count'] ?>
-                            / <?= (int)$section['capacity'] ?>
-                        </td>
+                            <td>
+                                <?= getStudyDay($section['study_day']) ?>
+                                <br>
 
-                        <td>
-                            <?php if ($section['status'] === 'open'): ?>
-                                <span class="status-open">Đang mở</span>
-                            <?php else: ?>
-                                <span class="status-locked">Đã khóa</span>
-                            <?php endif; ?>
+                                <?php if ($section['start_period'] && $section['end_period']): ?>
+                                    Tiết <?= (int)$section['start_period'] ?>
+                                    - <?= (int)$section['end_period'] ?>
+                                <?php else: ?>
+                                    Chưa xếp tiết
+                                <?php endif; ?>
+                            </td>
+
+                            <td>
+                                <?= htmlspecialchars($section['room'] ?? 'Chưa xếp phòng', ENT_QUOTES, 'UTF-8') ?>
+                            </td>
+
+                            <td>
+                                <?= (int)$section['enrolled_count'] ?>
+                                / <?= (int)$section['capacity'] ?>
+                            </td>
+
+                            <td>
+                                <?php if ($section['status'] === 'open'): ?>
+                                    <span class="status-open">Đang mở</span>
+                                <?php else: ?>
+                                    <span class="status-locked">Đã khóa</span>
+                                <?php endif; ?>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+
+                <?php else: ?>
+
+                    <tr>
+                        <td colspan="9" class="empty">
+                            Hiện chưa có lớp học phần nào được phân công cho bạn.
                         </td>
                     </tr>
-                <?php endforeach; ?>
 
-            <?php else: ?>
-
-                <tr>
-                    <td colspan="9" class="empty">
-                        Hiện chưa có lớp học phần nào được phân công cho bạn.
-                    </td>
-                </tr>
-
-            <?php endif; ?>
-            </tbody>
-        </table>
+                <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
 
     </div>
 

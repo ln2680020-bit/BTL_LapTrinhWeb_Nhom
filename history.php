@@ -132,176 +132,49 @@ function h($value) {
 }
 ?>
 
+
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lịch sử đăng ký học phần</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            margin: 0;
-            background: #f1f4f8;
-            color: #333;
-        }
-
-        .header {
-            background: #174a7e;
-            color: white;
-            padding: 20px 30px;
-        }
-
-        .header h2 {
-            margin: 0 0 8px;
-            font-size: 20px;
-        }
-
-        .header p {
-            margin: 0;
-            font-size: 13px;
-            color: #d8e6f4;
-        }
-
-        .container {
-            max-width: 1150px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-
-        .back {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: #174a7e;
-            text-decoration: none;
-        }
-
-        .content {
-            background: white;
-            padding: 25px;
-            border-radius: 7px;
-            border: 1px solid #e5eaf0;
-        }
-
-        h1 {
-            color: #174a7e;
-            font-size: 23px;
-            margin-top: 0;
-        }
-
-        .message {
-            padding: 13px;
-            margin-bottom: 18px;
-            border-radius: 5px;
-        }
-
-        .success {
-            background: #e5f5e9;
-            color: #217a3c;
-        }
-
-        .error {
-            background: #fdeaea;
-            color: #b52b2b;
-        }
-
-        .table-wrap {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 750px;
-        }
-
-        th, td {
-            padding: 13px 10px;
-            border-bottom: 1px solid #e5eaf0;
-            text-align: left;
-            font-size: 14px;
-        }
-
-        th {
-            background: #eaf2fa;
-            color: #174a7e;
-        }
-
-        .cancel-button {
-            border: none;
-            background: #c0392b;
-            color: white;
-            padding: 8px 12px;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-
-        .cancel-button:hover {
-            background: #962d22;
-        }
-
-        .closed {
-            color: #888;
-            font-size: 13px;
-        }
-
-        .empty {
-            text-align: center;
-            padding: 30px;
-            color: #777;
-        }
-
-        .register-link {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 10px 16px;
-            background: #174a7e;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-        }
-
-        @media (max-width: 600px) {
-            .header {
-                padding: 18px;
-            }
-
-            .content {
-                padding: 15px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body class="management-page">
 
-<header class="header">
-    <h2>HỆ THỐNG QUẢN LÝ KHÓA HỌC</h2>
-    <p>Trường Đại học Thủ đô Hà Nội</p>
-</header>
+<div class="management-content">
 
-<div class="container">
+    <h1 class="management-title">LỊCH SỬ ĐĂNG KÝ HỌC PHẦN</h1>
 
-    <a href="index.php" class="back">← Quay lại trang chủ</a>
+    <p class="management-welcome">
+        Xin chào:
+        <?= htmlspecialchars($_SESSION['full_name'], ENT_QUOTES, 'UTF-8') ?>
+    </p>
 
-    <div class="content">
+    <div class="management-nav">
+        <a href="index.php">Trang chủ</a>
+        <a href="register.php">Đăng ký học phần</a>
+        <a href="history.php">Lịch sử đăng ký</a>
+        <a href="timetable.php">Thời khóa biểu</a>
+        <a href="logout.php">Đăng xuất</a>
+    </div>
 
-        <h1>Lịch sử đăng ký học phần</h1>
+    <?php if ($message !== ''): ?>
+        <div class="management-message">
+            <?= h($message) ?>
+        </div>
+    <?php endif; ?>
 
-        <?php if ($message !== ''): ?>
-            <div class="message <?= h($messageType) ?>">
-                <?= h($message) ?>
-            </div>
-        <?php endif; ?>
+    <div class="management-card">
+
+        <h2>Danh sách học phần đã đăng ký</h2>
 
         <?php if (count($enrollments) > 0): ?>
 
-            <div class="table-wrap">
+            <div class="management-table">
                 <table>
                     <thead>
                         <tr>
@@ -325,15 +198,9 @@ function h($value) {
                                 <td><?= h($item['credits']) ?></td>
                                 <td><?= h($item['section_code']) ?></td>
                                 <td><?= h($item['semester_name']) ?></td>
-                                <td>
-                                    <?= date(
-                                        'd/m/Y H:i',
-                                        strtotime($item['registered_at'])
-                                    ) ?>
-                                </td>
+                                <td><?= date('d/m/Y H:i', strtotime($item['registered_at'])) ?></td>
                                 <td>
                                     <?php if ((int)$item['registration_open'] === 1): ?>
-
                                         <form method="POST"
                                               onsubmit="return confirm('Bạn có chắc chắn muốn hủy học phần này?');">
 
@@ -349,7 +216,6 @@ function h($value) {
                                                 Hủy đăng ký
                                             </button>
                                         </form>
-
                                     <?php else: ?>
                                         <span class="closed">Đã hết hạn hủy</span>
                                     <?php endif; ?>
@@ -362,13 +228,13 @@ function h($value) {
 
         <?php else: ?>
 
-            <div class="empty">
+            <p class="empty">
                 Bạn chưa đăng ký học phần nào.
-                <br>
-                <a href="register.php" class="register-link">
-                    Đến trang đăng ký học phần
-                </a>
-            </div>
+            </p>
+
+            <a href="register.php" class="register-link">
+                Đến trang đăng ký học phần
+            </a>
 
         <?php endif; ?>
 

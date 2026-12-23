@@ -57,13 +57,13 @@ foreach ($timetable as $item) {
 $weekStart = new DateTimeImmutable('monday this week');
 
 $dayNames = [
+    1 => 'Chủ nhật',
     2 => 'Thứ 2',
     3 => 'Thứ 3',
     4 => 'Thứ 4',
     5 => 'Thứ 5',
     6 => 'Thứ 6',
-    7 => 'Thứ 7',
-    8 => 'Chủ nhật'
+    7 => 'Thứ 7'
 ];
 
 $parts = [
@@ -73,6 +73,7 @@ $parts = [
 ];
 ?>
 
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -80,193 +81,22 @@ $parts = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thời khóa biểu sinh viên</title>
 
-    <link rel="stylesheet" href="css/style.css">
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f4f8;
-            color: #333;
-            font-size: 13px;
-            margin: 0;
-        }
-
-        .timetable-container {
-            max-width: 1500px;
-            margin: 22px auto;
-            padding: 0 20px;
-        }
-
-        .timetable-heading {
-            color: #174a7e;
-            font-size: 20px;
-            margin-bottom: 8px;
-        }
-
-        .timetable-welcome {
-            margin-bottom: 15px;
-            color: #555;
-        }
-
-        .timetable-nav {
-            background: white;
-            padding: 12px 15px;
-            border-radius: 5px;
-            margin-bottom: 18px;
-            border: 1px solid #dce3ec;
-        }
-
-        .timetable-nav a {
-            color: #205b91;
-            text-decoration: none;
-            margin-right: 15px;
-            font-size: 13px;
-        }
-
-        .timetable-nav a:hover {
-            text-decoration: underline;
-        }
-
-        .timetable-card {
-            background: white;
-            padding: 18px;
-            border: 1px solid #dce3ec;
-            border-radius: 5px;
-        }
-
-        .timetable-card h2 {
-            color: #174a7e;
-            font-size: 17px;
-            margin: 0 0 15px;
-        }
-
-        .table-scroll {
-            width: 100%;
-            overflow-x: auto;
-        }
-
-        .timetable-table {
-            width: 100%;
-            min-width: 950px;
-            border-collapse: collapse;
-            table-layout: fixed;
-            font-size: 12px;
-        }
-
-        .timetable-table th {
-            background: #e8f0f8;
-            color: #174a7e;
-            font-weight: bold;
-            text-align: center;
-            padding: 11px 5px;
-            border: 1px solid #ccd8e5;
-        }
-
-        .timetable-table td {
-            border: 1px solid #d5dce5;
-            padding: 9px 7px;
-            vertical-align: top;
-            line-height: 1.5;
-            overflow-wrap: anywhere;
-        }
-
-        .timetable-table tbody tr:nth-child(even) {
-            background: #f8fafc;
-        }
-
-        .timetable-table tbody tr:hover {
-            background: #eef5fc;
-        }
-
-        .col-number {
-            width: 4%;
-            text-align: center;
-        }
-
-        .col-day {
-            width: 9%;
-            text-align: center;
-            font-weight: bold;
-            color: #174a7e;
-        }
-
-        .col-date {
-            width: 10%;
-            text-align: center;
-        }
-
-        .col-session {
-            width: 23%;
-        }
-
-        .col-note {
-            width: 8%;
-        }
-
-        .lesson {
-            background: #edf4fb;
-            border-left: 3px solid #2868a5;
-            padding: 8px;
-            margin-bottom: 7px;
-            border-radius: 3px;
-        }
-
-        .lesson:last-child {
-            margin-bottom: 0;
-        }
-
-        .lesson-name {
-            color: #174a7e;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-
-        .lesson-info {
-            color: #444;
-            margin-top: 3px;
-        }
-
-        .empty-cell {
-            color: #aaa;
-            text-align: center;
-        }
-
-        .empty-message {
-            padding: 18px;
-            background: #f5f8fc;
-            border: 1px solid #dce3ec;
-            border-radius: 4px;
-        }
-
-        @media (max-width: 768px) {
-            .timetable-container {
-                padding: 0 10px;
-            }
-
-            .timetable-card {
-                padding: 10px;
-            }
-
-            .timetable-nav a {
-                display: inline-block;
-                margin-bottom: 8px;
-            }
-        }
-    </style>
+       <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
 
-<div class="timetable-container">
+<body class="management-page">
 
-    <h1 class="timetable-heading">THỜI KHÓA BIỂU SINH VIÊN</h1>
+<div class="management-content">
 
-    <p class="timetable-welcome">
+    <h1 class="management-title">THỜI KHÓA BIỂU SINH VIÊN</h1>
+
+    <p class="management-welcome">
         Xin chào:
         <?= htmlspecialchars($_SESSION['full_name'], ENT_QUOTES, 'UTF-8') ?>
     </p>
 
-    <div class="timetable-nav">
+    <div class="management-nav">
         <a href="index.php">Trang chủ</a>
         <a href="register.php">Đăng ký học phần</a>
         <a href="history.php">Lịch sử đăng ký</a>
@@ -274,7 +104,7 @@ $parts = [
         <a href="logout.php">Đăng xuất</a>
     </div>
 
-    <div class="timetable-card">
+    <div class="management-card">
 
         <h2>Lịch học của tôi</h2>
 
@@ -287,19 +117,19 @@ $parts = [
 
         <?php else: ?>
 
-            <div class="table-scroll">
+            <div class="management-table">
 
                 <table class="timetable-table">
 
                     <thead>
                         <tr>
-                            <th class="col-number">STT</th>
-                            <th class="col-day">Thứ</th>
-                            <th class="col-date">Ngày</th>
-                            <th class="col-session">Sáng</th>
-                            <th class="col-session">Chiều</th>
-                            <th class="col-session">Tối</th>
-                            <th class="col-note">Ghi chú</th>
+                            <th>STT</th>
+                            <th>Thứ</th>
+                            <th>Ngày</th>
+                            <th>Sáng</th>
+                            <th>Chiều</th>
+                            <th>Tối</th>
+                            <th>Ghi chú</th>
                         </tr>
                     </thead>
 
@@ -310,19 +140,20 @@ $parts = [
                         <?php
                         $date = $weekStart->modify("+$i days");
                         $dayNumber = (int)$date->format('N') + 1;
+
+if ($dayNumber === 8) {
+    $dayNumber = 1;
+}
                         ?>
 
                         <tr>
+                            <td><?= $i + 1 ?></td>
 
-                            <td class="col-number">
-                                <?= $i + 1 ?>
-                            </td>
-
-                            <td class="col-day">
+                            <td>
                                 <?= $dayNames[$dayNumber] ?>
                             </td>
 
-                            <td class="col-date">
+                            <td>
                                 <?= $date->format('d/m/Y') ?>
                             </td>
 
@@ -386,8 +217,7 @@ $parts = [
 
                             <?php endforeach; ?>
 
-                            <td class="col-note"></td>
-
+                            <td></td>
                         </tr>
 
                     <?php endfor; ?>

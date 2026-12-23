@@ -270,25 +270,37 @@ tr:hover td {
     margin-bottom: 18px;
 }
 
-/* THANH ĐIỀU HƯỚNG */
+
+/* THANH ĐIỀU HƯỚNG DÙNG CHUNG */
 .management-nav {
-    background: white;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #ffffff;
     padding: 14px 18px;
     border-radius: 8px;
     margin-bottom: 25px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .management-nav a {
+    display: inline-block;
     color: #2868b2;
-    text-decoration: none;
-    margin-right: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
     font-weight: bold;
+    text-decoration: none;
+    padding: 9px 12px;
+    margin: 0;
+    border-radius: 5px;
+    background: transparent;
 }
 
 .management-nav a:hover {
     color: #173b70;
-    text-decoration: underline;
+    background: #edf3fa;
+    text-decoration: none;
 }
 
 /* KHUNG FORM VÀ BẢNG */

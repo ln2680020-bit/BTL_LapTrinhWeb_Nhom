@@ -360,8 +360,11 @@ if ($role === 'admin') {
 
         <?php endif; ?>
 
-        <div class="sidebar-title">Tài khoản</div>
-        <a href="logout.php" class="logout">↪ &nbsp; Đăng xuất</a>
+       <div class="sidebar-title">Thông tin</div>
+<a href="about.php">ⓘ &nbsp; Giới thiệu nhóm</a>
+
+<div class="sidebar-title">Tài khoản</div>
+<a href="logout.php" class="logout">↪ &nbsp; Đăng xuất</a>
 
     </aside>
 

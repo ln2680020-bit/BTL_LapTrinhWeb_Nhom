@@ -18,3 +18,5 @@ temp/
 # File sao lưu database
 *.sql.zip
 *.sql.gz
+
+database_backup.sql

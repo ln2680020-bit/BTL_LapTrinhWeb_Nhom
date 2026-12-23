@@ -46,10 +46,10 @@ CREATE TABLE `class_sections` (
 --
 
 INSERT INTO `class_sections` (`id`, `course_id`, `semester_id`, `lecturer_id`, `section_code`, `capacity`, `status`, `study_day`, `start_period`, `end_period`, `room`) VALUES
-(1, 1, 2, 3, 'WEB007', 1, 'open', NULL, NULL, NULL, NULL),
-(2, 1, 2, 3, 'WEB007', 100, 'open', NULL, NULL, NULL, NULL),
-(3, 1, 2, 3, 'WEB007', 4, 'open', 2, 1, 3, '208'),
-(4, 1, 2, 3, 'WEB007', 5, 'open', 2, 1, 3, '222');
+(1, 1, 2, 3, 'WEB007-A', 30, 'open', 2, 1, 3, '208'),
+(2, 1, 2, 3, 'WEB007-B', 30, 'open', 3, 1, 3, '209'),
+(3, 1, 2, 3, 'WEB007-C', 30, 'open', 4, 4, 6, '210'),
+(4, 1, 2, 3, 'WEB007-D', 30, 'open', 5, 4, 6, '211');
 
 -- --------------------------------------------------------
 
@@ -88,10 +88,7 @@ CREATE TABLE `enrollments` (
 -- Đang đổ dữ liệu cho bảng `enrollments`
 --
 
-INSERT INTO `enrollments` (`id`, `student_id`, `section_id`, `registered_at`) VALUES
-(7, 2, 1, '2026-12-22 20:01:14'),
-(8, 2, 2, '2026-12-22 20:12:04'),
-(9, 2, 3, '2026-12-22 20:12:05');
+-- Chưa có dữ liệu đăng ký học phần mẫu
 
 -- --------------------------------------------------------
 
@@ -112,7 +109,7 @@ CREATE TABLE `semesters` (
 --
 
 INSERT INTO `semesters` (`id`, `semester_name`, `start_date`, `end_date`, `registration_open`) VALUES
-(2, 'học kỳ 1', '2012-12-12', '2013-12-12', 1);
+(2, 'Học kỳ 1 năm học 2026-2027', '2026-09-01', '2027-01-31', 1);
 
 -- --------------------------------------------------------
 
@@ -134,10 +131,17 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `student_code`, `full_name`, `email`, `password`, `role`) VALUES
-(1, 'ADMIN01', 'Quản trị viên', 'admin@gmail.com', '$2y$12$W2i0x0RhBcrxZNSC9Xx/1eb9nRWsmr0itgSkxqUYRYwtGJJHV4o/q', 'admin'),
-(2, 'SV001', 'Nguyễn Đăng Lâm', 'student@gmail.com', '$2y$12$4nORRNOStU.sL0GXcsDJN..esrRyZnii9Pzc7vZFCOHkp2xpZNijm', 'student'),
-(3, 'GV001', 'Trần Quốc Tuấn', 'lecturer@gmail.com', '$2y$12$CZFFPouzLMLrYbM7SLdCr.8yeKsrodb6.D7N.tO7lhz/I84Zq2/wO', 'lecturer'),
-(5, 'TEST001', 'Sinh viên thử nghiệm', 'test.student@gmail.com', '$2y$12$4nORRNOStU.sL0GXcsDJN..esrRyZnii9Pzc7vZFCOHkp2xpZNijm', 'student');
+(1, 'ADMIN01', 'Quan tri vien', 'admin.demo@example.com',
+'$2y$12$7h7N1HtZM/pZlWDAL8pDsOrdZ.ksQZtIZgSJE2dccklUyTQp1bhxS', 'admin'),
+
+(2, 'SV001', 'Sinh vien Demo', 'student.demo@example.com',
+'$2y$12$.pxOrv3K95ZcksEVmMs6AevpvWWd8N9UU4J1BXZ912a.5dl1tACZy', 'student'),
+
+(3, 'GV001', 'Giang vien Demo', 'lecturer.demo@example.com',
+'$2y$12$qz7ONLtK.ErNj88z97K98eBaQw3y2KPpLPsBsf6gU7D/VlkMVHw1O', 'lecturer'),
+
+(5, 'TEST001', 'Sinh vien thu nghiem', 'test.demo@example.com',
+'$2y$12$eVOEfSC9W0t.T9Cn3M9s6eY42ddrbI724tchHoITyg3zkDQ74bFoq', 'student');
 
 --
 -- Chỉ mục cho các bảng đã đổ
