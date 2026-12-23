@@ -1,4 +1,4 @@
-# HỆ THỐNG QUẢN LÝ KHÓA HỌC VÀ ĐĂNG KÝ HỌC PHẦN
+﻿# HỆ THỐNG QUẢN LÝ KHÓA HỌC VÀ ĐĂNG KÝ HỌC PHẦN
 
 ## 1. Giới thiệu đề tài
 
@@ -6,7 +6,7 @@
 
 **CHỦ ĐỀ 1: HỆ THỐNG QUẢN LÝ KHÓA HỌC VÀ ĐĂNG KÝ HỌC PHẦN**
 
-Website được xây dựng nhằm hỗ trợ nhà trường quản lý khóa học, học kỳ, lớp học phần, tài khoản người dùng và quá trình đăng ký học phần của sinh viên.
+Website hỗ trợ nhà trường quản lý khóa học, học kỳ, lớp học phần, tài khoản người dùng và quá trình đăng ký học phần của sinh viên.
 
 ## 2. Thành viên nhóm
 
@@ -26,26 +26,36 @@ Website được xây dựng nhằm hỗ trợ nhà trường quản lý khóa h
 - Quản lý tài khoản người dùng.
 - Quản lý danh sách khóa học.
 - Quản lý học kỳ.
+- Mở hoặc đóng thời gian đăng ký học phần.
 - Quản lý lớp học phần.
 - Theo dõi và quản lý thông tin đăng ký học phần.
 
 ### 3.2. Giảng viên (Lecturer)
 
+- Đăng nhập hệ thống.
 - Xem danh sách lớp học phần được phân công.
 - Xem thông tin lớp học phần.
 - Xem danh sách sinh viên đăng ký lớp học phần.
 
 ### 3.3. Sinh viên (Student)
 
-- Đăng ký tài khoản và đăng nhập.
+- Tự đăng ký tài khoản sinh viên.
+- Đăng nhập hệ thống.
 - Xem danh sách khóa học.
 - Xem danh sách lớp học phần đang mở đăng ký.
 - Đăng ký lớp học phần.
 - Xem lịch học và thời khóa biểu.
 - Xem lịch sử đăng ký học phần.
-- Hủy đăng ký học phần theo điều kiện của hệ thống.
+- Hủy đăng ký học phần khi học kỳ còn mở đăng ký.
 
-## 4. Công nghệ sử dụng
+## 4. Quyền sử dụng hệ thống
+
+- Admin: Tài khoản quản trị được tạo sẵn trong cơ sở dữ liệu.
+- Lecturer: Tài khoản do Admin tạo và quản lý.
+- Student: Có thể tự đăng ký tài khoản trên website.
+- Người chưa đăng nhập không được truy cập các chức năng nội bộ.
+
+## 5. Công nghệ sử dụng
 
 - **Frontend:** HTML, CSS.
 - **Backend:** PHP.
@@ -53,7 +63,7 @@ Website được xây dựng nhằm hỗ trợ nhà trường quản lý khóa h
 - **Môi trường chạy:** XAMPP.
 - **Công cụ phát triển:** Visual Studio Code, Git và GitHub.
 
-## 5. Cấu trúc thư mục
+## 6. Cấu trúc thư mục
 
 ```text
 BTL_LapTrinhWeb_Nhom/
@@ -64,11 +74,18 @@ BTL_LapTrinhWeb_Nhom/
 ├── css/
 │   └── style.css
 │
+├── docs/
+│   ├── validation.md
+│   ├── wireframe.md
+│   └── routes.md
+│
 ├── images/
+│   └── .gitkeep
 │
 ├── .gitignore
 ├── README.md
 ├── about.php
+├── account_register.php
 ├── courses.php
 ├── database.sql
 ├── history.php
@@ -84,7 +101,16 @@ BTL_LapTrinhWeb_Nhom/
 └── users.php
 ```
 
-## 6. Cơ sở dữ liệu
+## 7. Tài liệu thiết kế và phân tích hệ thống
+
+Nhóm xây dựng các tài liệu nhằm mô tả giao diện, quy tắc xử lý dữ liệu và cách tổ chức các trang chức năng.
+
+| Tài liệu | Nội dung |
+|---|---|
+| [Wireframe](docs/wireframe.md) | Thiết kế bố cục các giao diện chính |
+| [Validation](docs/validation.md) | Quy tắc kiểm tra dữ liệu đầu vào |
+| [Routes](docs/routes.md) | Danh sách trang PHP và chức năng tương ứng |
+## 8. Cơ sở dữ liệu
 
 Tên cơ sở dữ liệu: `quanly_khoahoc`
 
@@ -98,9 +124,9 @@ Hệ thống sử dụng 5 bảng chính:
 | class_sections | Quản lý lớp học phần |
 | enrollments | Lưu thông tin đăng ký học phần |
 
-File tạo cơ sở dữ liệu được đặt tại `database.sql`.
+File tạo cơ sở dữ liệu và dữ liệu mẫu được đặt tại `database.sql`.
 
-## 7. Hướng dẫn cài đặt và chạy chương trình
+## 9. Hướng dẫn cài đặt và chạy chương trình
 
 ### Bước 1: Chuẩn bị môi trường
 
@@ -110,7 +136,7 @@ File tạo cơ sở dữ liệu được đặt tại `database.sql`.
 
 ### Bước 2: Tải mã nguồn
 
-Mở PowerShell và chạy lệnh:
+Mở PowerShell và chạy:
 
 ```bash
 cd C:\xampp\htdocs
@@ -128,13 +154,7 @@ git clone https://github.com/ln2680020-bit/BTL_LapTrinhWeb_Nhom.git
 
 ### Bước 4: Kiểm tra kết nối cơ sở dữ liệu
 
-Mở file:
-
-```text
-config/database.php
-```
-
-Kiểm tra thông tin kết nối phù hợp với XAMPP:
+Mở file `config/database.php` và kiểm tra thông tin kết nối phù hợp với XAMPP:
 
 ```php
 $host = 'localhost';
@@ -153,7 +173,7 @@ Mở trình duyệt và truy cập:
 http://localhost/BTL_LapTrinhWeb_Nhom/
 ```
 
-## 8. Repository GitHub
+## 10. Repository GitHub
 
 Mã nguồn dự án được lưu trữ tại:
 
@@ -162,3 +182,7 @@ https://github.com/ln2680020-bit/BTL_LapTrinhWeb_Nhom
 ---
 
 **Bài tập lớn môn Lập trình Web**
+
+
+
+
