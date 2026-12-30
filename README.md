@@ -50,9 +50,9 @@ Website hỗ trợ nhà trường quản lý khóa học, học kỳ, lớp họ
 
 ## 4. Quyền sử dụng hệ thống
 
-- Admin: Tài khoản quản trị được tạo sẵn trong cơ sở dữ liệu.
-- Lecturer: Tài khoản do Admin tạo và quản lý.
-- Student: Có thể tự đăng ký tài khoản trên website.
+- **Admin:** Tài khoản quản trị được tạo sẵn trong cơ sở dữ liệu.
+- **Lecturer:** Tài khoản do Admin tạo và quản lý.
+- **Student:** Có thể tự đăng ký tài khoản trên website.
 - Người chưa đăng nhập không được truy cập các chức năng nội bộ.
 
 ## 5. Công nghệ sử dụng
@@ -62,6 +62,7 @@ Website hỗ trợ nhà trường quản lý khóa học, học kỳ, lớp họ
 - **Cơ sở dữ liệu:** MySQL.
 - **Môi trường chạy:** XAMPP.
 - **Công cụ phát triển:** Visual Studio Code, Git và GitHub.
+- **Thư viện giao diện bản đồ:** Không áp dụng.
 
 ## 6. Cấu trúc thư mục
 
@@ -74,7 +75,12 @@ BTL_LapTrinhWeb_Nhom/
 ├── css/
 │   └── style.css
 │
+├── database/
+│   ├── schema.sql
+│   └── seed.sql
+│
 ├── docs/
+│   ├── ERD.png
 │   ├── validation.md
 │   ├── wireframe.md
 │   └── routes.md
@@ -103,14 +109,18 @@ BTL_LapTrinhWeb_Nhom/
 
 ## 7. Tài liệu thiết kế và phân tích hệ thống
 
-Nhóm xây dựng các tài liệu nhằm mô tả giao diện, quy tắc xử lý dữ liệu và cách tổ chức các trang chức năng.
+Nhóm xây dựng các tài liệu nhằm mô tả giao diện, cấu trúc dữ liệu, quy tắc xử lý và cách tổ chức các trang chức năng.
 
 | Tài liệu | Nội dung |
 |---|---|
+| [ERD](docs/ERD.png) | Sơ đồ thực thể liên kết của cơ sở dữ liệu |
 | [Wireframe](docs/wireframe.md) | Thiết kế bố cục các giao diện chính |
 | [Validation](docs/validation.md) | Quy tắc kiểm tra dữ liệu đầu vào |
 | [Routes](docs/routes.md) | Danh sách trang PHP và chức năng tương ứng |
+
 ## 8. Cơ sở dữ liệu
+
+### 8.1. Thông tin chung
 
 Tên cơ sở dữ liệu: `quanly_khoahoc`
 
@@ -118,13 +128,43 @@ Hệ thống sử dụng 5 bảng chính:
 
 | Tên bảng | Chức năng |
 |---|---|
-| users | Lưu thông tin tài khoản người dùng |
-| courses | Lưu thông tin khóa học |
-| semesters | Quản lý học kỳ |
-| class_sections | Quản lý lớp học phần |
-| enrollments | Lưu thông tin đăng ký học phần |
+| `users` | Lưu thông tin tài khoản Admin, Giảng viên và Sinh viên |
+| `courses` | Lưu thông tin khóa học |
+| `semesters` | Quản lý học kỳ |
+| `class_sections` | Quản lý lớp học phần |
+| `enrollments` | Lưu thông tin đăng ký học phần của sinh viên |
 
-File tạo cơ sở dữ liệu và dữ liệu mẫu được đặt tại `database.sql`.
+### 8.2. Sơ đồ cơ sở dữ liệu (ERD)
+
+![Sơ đồ ERD](docs/ERD.png)
+
+### 8.3. Các mối quan hệ giữa bảng
+
+- `users` – `class_sections`: Một giảng viên có thể phụ trách nhiều lớp học phần.
+- `courses` – `class_sections`: Một khóa học có thể được mở thành nhiều lớp học phần.
+- `semesters` – `class_sections`: Một học kỳ có thể có nhiều lớp học phần.
+- `users` – `enrollments`: Một sinh viên có thể có nhiều lượt đăng ký học phần.
+- `class_sections` – `enrollments`: Một lớp học phần có thể có nhiều sinh viên đăng ký.
+
+Bảng `enrollments` đóng vai trò là bảng liên kết giữa sinh viên và lớp học phần, thể hiện quan hệ nhiều - nhiều giữa hai đối tượng.
+
+### 8.4. Khóa và ràng buộc dữ liệu
+
+- Mỗi bảng có khóa chính (`PRIMARY KEY`) để định danh bản ghi.
+- Các bảng liên quan sử dụng khóa ngoại (`FOREIGN KEY`) để đảm bảo tính liên kết dữ liệu.
+- Các trường email, mã sinh viên và mã khóa học có ràng buộc duy nhất (`UNIQUE`).
+- Cặp `student_id` và `section_id` trong bảng `enrollments` có ràng buộc duy nhất để tránh đăng ký trùng lớp học phần.
+
+### 8.5. Các file SQL
+
+Thư mục `database/` chứa hai file:
+
+| File | Chức năng |
+|---|---|
+| `schema.sql` | Tạo cấu trúc bảng, khóa chính, khóa ngoại và các ràng buộc |
+| `seed.sql` | Thêm dữ liệu mẫu phục vụ kiểm thử và trình diễn |
+
+File `database.sql` ở thư mục gốc được giữ lại làm bản SQL trước đó của dự án.
 
 ## 9. Hướng dẫn cài đặt và chạy chương trình
 
@@ -148,9 +188,11 @@ git clone https://github.com/ln2680020-bit/BTL_LapTrinhWeb_Nhom.git
 1. Truy cập `http://localhost/phpmyadmin`.
 2. Tạo cơ sở dữ liệu có tên `quanly_khoahoc`.
 3. Chọn cơ sở dữ liệu vừa tạo.
-4. Chọn mục Import.
-5. Chọn file `database.sql` trong thư mục dự án.
-6. Nhấn Import để nhập dữ liệu.
+4. Chọn mục **Import**.
+5. Chọn file `database/schema.sql` và nhấn Import.
+6. Tiếp tục Import file `database/seed.sql`.
+
+**Lưu ý:** Cần nhập `schema.sql` trước `seed.sql` vì dữ liệu mẫu phụ thuộc vào cấu trúc bảng và các khóa ngoại đã được tạo.
 
 ### Bước 4: Kiểm tra kết nối cơ sở dữ liệu
 
@@ -173,7 +215,24 @@ Mở trình duyệt và truy cập:
 http://localhost/BTL_LapTrinhWeb_Nhom/
 ```
 
-## 10. Repository GitHub
+## 10. Tài khoản demo
+
+Các tài khoản mẫu được tạo trong file `database/seed.sql`.
+
+Mật khẩu dùng chung: `Demo@123`
+
+| Vai trò | Email |
+|---|---|
+| Admin | admin.demo@gmail.com |
+| Giảng viên | giangvien1.demo@gmail.com |
+| Giảng viên | giangvien2.demo@gmail.com |
+| Sinh viên | sinhvien.demo@gmail.com |
+| Sinh viên | sinhvien2.demo@gmail.com |
+| Sinh viên | sinhvien3.demo@gmail.com |
+
+Đây là tài khoản phục vụ kiểm thử và trình diễn, không sử dụng làm tài khoản thực tế.
+
+## 11. Repository GitHub
 
 Mã nguồn dự án được lưu trữ tại:
 
@@ -182,7 +241,3 @@ https://github.com/ln2680020-bit/BTL_LapTrinhWeb_Nhom
 ---
 
 **Bài tập lớn môn Lập trình Web**
-
-
-
-
